@@ -10,6 +10,8 @@ Copyright © 2021–2026 [Check Digit, LLC](https://checkdigit.com)
 
 ### Install
 
+Version 9 requires Node.js 26.13.1 or newer.
+
 ```bash
 $ npm add -D @checkdigit/prettier-config
 ```

@@ -10,8 +10,8 @@ is sample data; its dependencies do not need to be installed.
 | `expressions.ts`   | Oxc TypeScript: quotes, templates, destructuring, optional chaining, method chains, ternaries, and comments        |
 | `functions.ts`     | Oxc TypeScript: overloads, generic functions, multiline parameters, async functions, and error handling            |
 | `classes.ts`       | Oxc TypeScript: private fields, parameter properties, accessors, and generators                                    |
-| `job-list.tsx`     | Oxc TSX and Tailwind: JSX wrapping, generic arrow functions, and static and conditional class ordering             |
-| `component.svelte` | Svelte and Tailwind: embedded TypeScript/CSS, bindings, directives, control flow, and class ordering               |
+| `deployment.yml`   | YAML: multiple documents, anchors and aliases, flow mappings, nested sequences, and block scalars                  |
+| `component.svelte` | Svelte and Tailwind: TypeScript/CSS, bindings, directives, control flow, adjacent interpolations, class ordering   |
 | `document.xml`     | XML: namespaces, attributes, self-closing elements, entities, mixed content, and CDATA                             |
 | `package.json`     | Package JSON: top-level keys, lifecycle scripts, dependency ordering, and export conditions                        |
 | `README.md`        | Markdown: tables, inline code, and ordered lists                                                                   |

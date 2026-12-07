@@ -39,6 +39,9 @@
           class:completed={task.completed}
           class="flex justify-between gap-4 rounded-md bg-slate-50 px-3 py-2 text-sm"
         >
+          <span class="sr-only"
+            >Task identifier and description: {task.id} {task.label}</span
+          >
           <span>{task.label}</span>
           <span class="font-medium text-slate-500">
             {task.completed ? 'Complete' : 'Pending'}
