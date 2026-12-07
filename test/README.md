@@ -2,7 +2,7 @@
 
 These files are committed formatting baselines for `index.json`. They are parsed
 and formatted, but are not compiled or executed. The `package.json` fixture
-is sample data; its dependencies do not need to be installed.
+uses fictional dependency names to exercise dependency sorting.
 
 | Fixture            | Behavior covered                                                                                                   |
 | ------------------ | ------------------------------------------------------------------------------------------------------------------ |
