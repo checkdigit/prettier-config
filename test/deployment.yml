@@ -1,0 +1,47 @@
+---
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: status-page-config
+  annotations:
+    description: >-
+      Serves a status endpoint for the deployment's readiness check.
+      Keep the endpoint available during rolling updates.
+data:
+  default.conf: |
+    server {
+      listen 8080;
+      location = /status {
+        return 200 "ok\n";
+      }
+    }
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: status-page
+  labels: &app-labels { app: status-page, tier: frontend }
+spec:
+  replicas: 2
+  selector:
+    matchLabels: *app-labels
+  template:
+    metadata:
+      labels: *app-labels
+    spec:
+      containers:
+        - name: nginx
+          image: 'nginx:1.28-alpine'
+          ports:
+            - { name: http, containerPort: 8080 }
+          readinessProbe:
+            httpGet: { path: /status, port: http }
+          volumeMounts:
+            # Mount the ConfigMap over the image's default server configuration.
+            - name: nginx-config
+              mountPath: /etc/nginx/conf.d
+              readOnly: true
+      volumes:
+        - name: nginx-config
+          configMap:
+            name: status-page-config

@@ -2,7 +2,7 @@
 
 These files are committed formatting baselines for `index.json`. They are parsed
 and formatted, but are not compiled or executed. The `package.json` fixture
-is sample data; its dependencies do not need to be installed.
+uses fictional dependency names to exercise dependency sorting.
 
 | Fixture            | Behavior covered                                                                                                   |
 | ------------------ | ------------------------------------------------------------------------------------------------------------------ |
@@ -10,26 +10,15 @@ is sample data; its dependencies do not need to be installed.
 | `expressions.ts`   | Oxc TypeScript: quotes, templates, destructuring, optional chaining, method chains, ternaries, and comments        |
 | `functions.ts`     | Oxc TypeScript: overloads, generic functions, multiline parameters, async functions, and error handling            |
 | `classes.ts`       | Oxc TypeScript: private fields, parameter properties, accessors, and generators                                    |
-| `job-list.tsx`     | Oxc TSX and Tailwind: JSX wrapping, generic arrow functions, and static and conditional class ordering             |
-| `component.svelte` | Svelte and Tailwind: embedded TypeScript/CSS, bindings, directives, control flow, and class ordering               |
+| `deployment.yml`   | YAML: multiple documents, anchors and aliases, flow mappings, nested sequences, and block scalars                  |
+| `component.svelte` | Svelte and Tailwind: TypeScript/CSS, bindings, directives, control flow, adjacent interpolations, class ordering   |
 | `document.xml`     | XML: namespaces, attributes, self-closing elements, entities, mixed content, and CDATA                             |
 | `package.json`     | Package JSON: top-level keys, lifecycle scripts, dependency ordering, and export conditions                        |
+| `README.md`        | Markdown: tables, inline code, and ordered lists                                                                   |
 
 Run `npm test` from the repository root to check these baselines with the current
 Prettier configuration and dependency versions. The existing `prettier . --check`
 command includes every fixture, so no separate test runner is needed.
-
-With the repository plugins installed, these commands compare the Prettier
-3.10.1 baselines against 3.9.9.
-
-```sh
-npx --yes prettier@3.10.1 --check test
-npx --yes prettier@3.9.9 --check test
-```
-
-Prettier 3.9.9 wraps the Thai labels in `types.ts`, removes Markdown link
-escapes in `expressions.ts`, and inserts a space after the leading `+` in the CSS
-selector in `component.svelte`.
 
 After changing the configuration or upgrading Prettier or a plugin:
 
