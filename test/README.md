@@ -14,22 +14,11 @@ is sample data; its dependencies do not need to be installed.
 | `component.svelte` | Svelte and Tailwind: embedded TypeScript/CSS, bindings, directives, control flow, and class ordering               |
 | `document.xml`     | XML: namespaces, attributes, self-closing elements, entities, mixed content, and CDATA                             |
 | `package.json`     | Package JSON: top-level keys, lifecycle scripts, dependency ordering, and export conditions                        |
+| `README.md`        | Markdown: tables, inline code, and ordered lists                                                                   |
 
 Run `npm test` from the repository root to check these baselines with the current
 Prettier configuration and dependency versions. The existing `prettier . --check`
 command includes every fixture, so no separate test runner is needed.
-
-With the repository plugins installed, these commands compare the Prettier
-3.10.1 baselines against 3.9.9.
-
-```sh
-npx --yes prettier@3.10.1 --check test
-npx --yes prettier@3.9.9 --check test
-```
-
-Prettier 3.9.9 wraps the Thai labels in `types.ts`, removes Markdown link
-escapes in `expressions.ts`, and inserts a space after the leading `+` in the CSS
-selector in `component.svelte`.
 
 After changing the configuration or upgrading Prettier or a plugin:
 
