@@ -1,30 +1,24 @@
 name: Release
 
 on:
-  pull_request_target:
-    types: [closed]
+  push:
     branches: [main]
 
 jobs:
   release:
-    if: github.event.pull_request.merged == true
     runs-on: ubuntu-latest
     permissions:
       contents: write
       actions: write
-      pull-requests: read
     concurrency:
-      group: release-${{ github.repository }}-${{ github.event.pull_request.number }}
+      group: release-${{ github.repository }}-${{ github.sha }}
       cancel-in-progress: false
     timeout-minutes: 15
     steps:
-      # No PR checkout: the action reads the merged commit and tags it through the API.
       - name: Set up Node.js
         uses: actions/setup-node@v7
         with:
           node-version: '26.x'
-      - name: Use latest npm
-        run: npm install --global npm@latest
       - name: Tag and release
         id: release
         uses: checkdigit/github-actions/release@main
