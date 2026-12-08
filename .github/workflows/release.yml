@@ -19,6 +19,8 @@ jobs:
         uses: actions/setup-node@v7
         with:
           node-version: '26.x'
+      - name: Use latest npm
+        run: npm install --global npm@latest
       - name: Tag and release
         id: release
         uses: checkdigit/github-actions/release@main
@@ -30,4 +32,4 @@ jobs:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
           GH_REPO: ${{ github.repository }}
           RELEASE_TAG: ${{ steps.release.outputs.tag }}
-        run: gh workflow run publish.yml --ref "$RELEASE_TAG"
+        run: gh workflow run publish.yml --ref "$RELEASE_TAG" -f tag="$RELEASE_TAG"
