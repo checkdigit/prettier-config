@@ -1,24 +1,20 @@
 name: Release
 
 on:
-  pull_request_target:
-    types: [closed]
+  push:
     branches: [main]
 
 jobs:
   release:
-    if: github.event.pull_request.merged == true
     runs-on: ubuntu-latest
     permissions:
       contents: write
       actions: write
-      pull-requests: read
     concurrency:
-      group: release-${{ github.repository }}-${{ github.event.pull_request.number }}
+      group: release-${{ github.repository }}-${{ github.sha }}
       cancel-in-progress: false
     timeout-minutes: 15
     steps:
-      # No PR checkout: the action reads the merged commit and tags it through the API.
       - name: Set up Node.js
         uses: actions/setup-node@v7
         with:
@@ -36,4 +32,4 @@ jobs:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
           GH_REPO: ${{ github.repository }}
           RELEASE_TAG: ${{ steps.release.outputs.tag }}
-        run: gh workflow run publish.yml --ref "$RELEASE_TAG"
+        run: gh workflow run publish.yml --ref "$RELEASE_TAG" -f tag="$RELEASE_TAG"

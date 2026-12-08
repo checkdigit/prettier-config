@@ -1,6 +1,6 @@
 {
   "name": "@checkdigit/prettier-config",
-  "version": "9.0.0",
+  "version": "9.0.1",
   "private": false,
   "description": "Check Digit code formatting configuration",
   "repository": {

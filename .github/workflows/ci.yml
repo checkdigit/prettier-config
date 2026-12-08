@@ -76,6 +76,7 @@ jobs:
 
   dependencyReview:
     name: Dependency Review
+    if: ${{ github.event.repository.visibility == 'public' }}
     runs-on: ubuntu-latest
     steps:
       - name: Checkout Code
@@ -91,9 +92,9 @@ jobs:
     if: ${{ always() }}
     runs-on: ubuntu-latest
     steps:
-      - name: Require successful build and dependency review jobs
+      - name: Require successful builds and dependency review when applicable
         if: >-
           needs.pullRequestBuild.result != 'success' ||
           needs.branchBuild.result != 'success' ||
-          needs.dependencyReview.result != 'success'
+          (github.event.repository.visibility == 'public' && needs.dependencyReview.result != 'success')
         run: exit 1
